@@ -253,5 +253,5 @@ class ApiTest {
 
 
 // Initialize PopupManager
-new PopupManager();
+const popupManager = new PopupManager();
 
