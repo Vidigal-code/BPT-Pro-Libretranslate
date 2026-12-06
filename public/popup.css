@@ -1,0 +1,98 @@
+body {
+    width: 300px;
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 15px;
+    font-size: 18px;
+    color: #333;
+}
+
+label,
+legend {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+
+fieldset {
+    margin: 0 0 15px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+fieldset label {
+    font-weight: normal;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #767676;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+select:focus-visible,
+input:focus-visible,
+button:focus-visible {
+    outline: 2px solid #0057b3;
+    outline-offset: 1px;
+}
+
+button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    background-color: #0057b3;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #00458f;
+}
+
+#statusMessage {
+    display: block;
+    margin: 12px 0;
+    min-height: 18px;
+    font-size: 13px;
+    color: #333;
+}
+
+#statusMessage[data-kind="success"] {
+    color: #1b6e2d;
+}
+
+#statusMessage[data-kind="error"] {
+    color: #b3261e;
+}
+
+footer p {
+    margin: 6px 0;
+    font-size: 12px;
+    color: #595959;
+}
+
+a {
+    color: #0057b3;
+    text-decoration: underline;
+}

@@ -1,0 +1,32 @@
+{
+  "name": "bpt-pro-libretranslate",
+  "version": "4.0.0",
+  "description": "Browser extension that translates selected text using the LibreTranslate API.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check": "npm run typecheck && npm run lint && npm run test:coverage && npm run build",
+    "sonar": "sonar-scanner-npm"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@sonar/scan": "^5.1.0",
+    "@types/chrome": "^0.3.10",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "jsdom": "^29.1.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,8 +1,14 @@
+<p align="center">
+  <img src="example/logo.png" alt="BPT-Pro-Libretranslate logo" width="128">
+</p>
+
 # BPT-Pro-Libretranslate
 
-**BPT-Pro-Libretranslate** is a project developed to provide a powerful text translation tool, using the best available
-translation APIs. This project allows users to configure the API URL, set the desired target language, and quickly
-translate selected text on web pages.
+**BPT-Pro-Libretranslate** is an open-source browser extension (Chrome / Edge, Manifest V3) that translates the text
+you select on any web page using the [LibreTranslate](https://libretranslate.com/) API.
+
+> The previous plain-JavaScript version is preserved in the
+> [`legacy-javascript`](https://github.com/Vidigal-code/BPT-Pro-Libretranslate/tree/legacy-javascript) branch.
 
 ## Example
 
@@ -10,147 +16,120 @@ translate selected text on web pages.
 
 ## Features
 
-- **API Configuration**: Configure the API URL and API key for translation services.
-- **Multiple Language Support**: Translate text into various languages, such as English, Spanish, French, Portuguese,
-  and more.
-- **Popup Display**: Displays translations in an elegant popup on the screen after selecting text on a webpage.
-- **User-Friendly Interface**: The extension provides a simple interface for users to manage settings and customize
-  their translation experience.
+- **Instant translation**: select text on a page and the translation appears in a draggable popup.
+- **Language switcher**: change the target language directly in the popup to retranslate the same text.
+- **Configurable API**: use the default public instance or point the extension to your own LibreTranslate server.
+  The API key is optional.
+- **API Test Manager**: keep a list of API endpoints, test them and review the test history.
+- **Keyboard shortcuts**: customisable `Alt` shortcuts to activate, deactivate, toggle and test.
+- **Rate limiting**: at most 8 requests per minute, to respect public instances.
 
 ## Installation
 
-### Steps to Install
+### 1. Build the extension
 
-1. **Download or Clone the Repository**:
-    - You can either download the ZIP file of the repository or clone the repository using Git:
+Requirements: [Node.js](https://nodejs.org/) 22.13 or newer.
 
-   ```bash
-   git clone https://github.com/Vidigal-code/BPT-Pro-Libretranslate.git
-   ```
+```bash
+git clone https://github.com/Vidigal-code/BPT-Pro-Libretranslate.git
+cd BPT-Pro-Libretranslate
+npm install
+npm run build
+```
 
-2. **Load the Extension in Chrome or Edge**:
+The ready-to-load extension is generated in the `dist/` folder.
 
-   ![Tutorial 1](https://github.com/Vidigal-code/BPT-Pro-Libretranslate/blob/main/example/tutorial-3.png?raw=true)
+### 2. Load it in Chrome or Edge
 
-    - Open your browser and go to the extensions page (`chrome://extensions` for Chrome or `edge://extensions` for
-      Edge).
-    - Enable Developer Mode (toggle in the top-right corner).
+![Tutorial 1](https://github.com/Vidigal-code/BPT-Pro-Libretranslate/blob/main/example/tutorial-3.png?raw=true)
 
-   ![Tutorial 1](https://github.com/Vidigal-code/BPT-Pro-Libretranslate/blob/main/example/tutorial-0.png?raw=true)
+- Open the extensions page (`chrome://extensions` for Chrome or `edge://extensions` for Edge).
+- Enable **Developer Mode** (toggle in the top-right corner).
 
-    - Click on **Load Unpacked** and select the folder where you downloaded or cloned the repository.
+![Tutorial 2](https://github.com/Vidigal-code/BPT-Pro-Libretranslate/blob/main/example/tutorial-0.png?raw=true)
 
-   ![Tutorial 1](https://github.com/Vidigal-code/BPT-Pro-Libretranslate/blob/main/example/tutorial-1.png?raw=true)
+- Click **Load Unpacked** and select the generated **`dist`** folder.
 
-4. **Configure the Extension**:
-    - Click on the extension icon in the browser toolbar.
-    - Enter the API URL and the API key for the translation service.
-    - Select the target language for translation.
-    - API Test:  https://translate.fedilab.app/translate
-    - API Test Key: unknown
+![Tutorial 3](https://github.com/Vidigal-code/BPT-Pro-Libretranslate/blob/main/example/tutorial-1.png?raw=true)
 
-   ![Tutorial 1](https://github.com/Vidigal-code/BPT-Pro-Libretranslate/blob/main/example/example-2.png?raw=true)
+### 3. Configure
 
-### Start Using
+- Click the extension icon in the browser toolbar.
+- Choose the target language.
+- Optionally change the API URL (default: `https://translate.fedilab.app/translate`) and enter an API key if your
+  instance requires one.
+- Click **Plugin Status** to activate the extension.
 
-Once configured, simply select text on any webpage, and the translation will appear in a popup.
+![Settings](https://github.com/Vidigal-code/BPT-Pro-Libretranslate/blob/main/example/example-2.png?raw=true)
 
 ## Usage
 
-1. **Select Text**: Highlight the text on a webpage.
-2. **Translation Popup**: The translation of the selected text will appear in a popup.
-3. **Close Popup**: Click the "X" button on the popup to close it.
-4. **Configure Settings**: If needed, you can change the API URL, API key, or target language via the settings page.
-5. **Plugin Status**: Activate the plugin.
+1. **Activate** the plugin (popup button or `Alt + A`).
+2. **Select text** on any web page; the translation appears in a popup.
+3. **Change the language** in the popup selector to retranslate.
+4. **Close** the popup with the `×` button (it also closes automatically after 15 seconds).
 
-## Example Code
+### Keyboard shortcuts
 
-```javascript
-async function translateText(text, targetLanguage, apiUrl, apiKey) {
-    const response = await fetch(apiUrl, {
-        method: 'POST',
-        headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: new URLSearchParams({
-            q: text,
-            source: 'auto',
-            api_key: apiKey,
-            target: targetLanguage,
-            format: 'text'
-        }),
-    });
+| Shortcut  | Action                         |
+|-----------|--------------------------------|
+| `Alt + A` | Activate the plugin            |
+| `Alt + K` | Deactivate the plugin          |
+| `Alt + G` | Toggle the plugin status       |
+| `Alt + T` | Open / close API Test Manager  |
 
-    const data = await response.json();
+All keys can be changed in the settings popup.
 
-    if (data.error) {
-       // console.error('Translation API error:', data.error);
-        return `Error: ${data.error}`;
-    }
+## Development
 
-    return data.translatedText;
-}
+| Command                 | Description                                         |
+|-------------------------|-----------------------------------------------------|
+| `npm run build`         | Bundles the extension into `dist/`                  |
+| `npm run typecheck`     | Type-checks the project with TypeScript             |
+| `npm run lint`          | Lints the source with ESLint + typescript-eslint    |
+| `npm test`              | Runs the test suite with Vitest                     |
+| `npm run test:coverage` | Runs the tests and writes the coverage report       |
+| `npm run check`         | Type-check, lint, tests with coverage and build     |
+| `npm run sonar`         | Sends the analysis to SonarQube                     |
+
+### Project structure
+
+```
+public/                 Static extension files (manifest, popup page, icons)
+scripts/build.mjs       esbuild bundling script
+src/
+  shared/               Configuration, settings storage, message contracts, shortcuts
+  background/           Service worker: request validation, rate limiting, LibreTranslate client
+  content/              Content script: selection handling and in-page UI (Shadow DOM)
+  popup/                Settings popup
+  test/                 Test helpers
 ```
 
-To implement the keyboard shortcuts you mentioned in your code (`Alt + A` to activate the plugin, `Alt + K` to
-deactivate the plugin, `Alt + G` to toggle the plugin status, and `Alt + T` to test or open the test connection menu),
-you can modify the existing `setupKeyboardShortcuts` function. Here’s the updated version of the code with these
-specific shortcuts added:
+How the pieces talk to each other:
 
-```javascript
-/**
- * Sets up keyboard shortcuts to activate/deactivate the plugin, test connection, and toggle the plugin status.
- */
-setupKeyboardShortcuts()
-{
-    document.addEventListener('keydown', (event) => {
-        if (event.altKey) {
-            switch (event.key.toUpperCase()) {
-                case 'A': // Alt + A to activate the plugin
-                    this.togglePluginStatus(true);
-                    break;
-                case 'K': // Alt + K to deactivate the plugin
-                    this.togglePluginStatus(false);
-                    break;
-                case 'G': // Alt + G to toggle the plugin status (activate if deactivated, deactivate if active)
-                    event.preventDefault();
-                    this.togglePluginStatus();
-                    break;
-                case 'T': // Alt + T to open the test connection menu
-                    event.preventDefault();
-                    const apiTestPopup = new ApiTestPopup();
-                    apiTestPopup.createApiTestListPopup();
-                    break;
-                default:
-                    break;
-            }
-        }
-    });
-}
+- The **content script** and the **popup** never call the translation API directly. They send typed requests to the
+  **service worker**, which validates them, applies the rate limit and calls the API.
+- The API key stays in extension storage and is read only by the service worker when translating.
+- The in-page UI is rendered inside a closed Shadow DOM, so page styles and extension styles do not affect each other,
+  and translated text is always inserted as plain text.
+
+### SonarQube
+
+`npm run sonar` reads `sonar-project.properties`. Provide the server and credentials through environment variables:
+
+```bash
+export SONAR_HOST_URL=http://localhost:9000
+export SONAR_TOKEN=<your token>
+npm run test:coverage && npm run sonar
 ```
-
-### Explanation of the Key Shortcuts:
-
-1. **Alt + A**: Activates the plugin (calls `togglePluginStatus(true)`).
-2. **Alt + K**: Deactivates the plugin (calls `togglePluginStatus(false)`).
-3. **Alt + G**: Toggles the plugin status. If it is active, it will deactivate it; if it is inactive, it will activate
-   it (calls `togglePluginStatus()`).
-4. **Alt + T**: Opens the test connection menu by calling the `ApiTestPopup` constructor and its
-   `createApiTestListPopup` method.
-
-This will allow users to control the plugin's activation and deactivation with keyboard shortcuts, providing a more
-seamless user experience. Make sure that the `togglePluginStatus` function and `ApiTestPopup` class are properly
-implemented in your project for this to work correctly.
 
 ## Technologies Used
 
-- **HTML**: Used to create the extension’s settings page and popup.
-- **CSS**: Used to style and create a responsive interface for the extension.
-- **JavaScript**: Handles the logic for translating selected text and manages the interactions between the extension and
-  the browser.
-- **Chrome/Edge Extension APIs**: Allows communication between the browser and the extension, manages storage of
-  settings, and handles the popup behavior.
+- **TypeScript** (strict mode)
+- **Chrome Extension APIs** (Manifest V3)
+- **esbuild** for bundling
+- **Vitest** + **jsdom** for tests
+- **ESLint** + **typescript-eslint** for static analysis
 
 # License
 
@@ -160,7 +139,7 @@ See the [LICENSE](https://github.com/Vidigal-code/BPT-Pro-Libretranslate/blob/ma
 
 # License - API
 
-This project is licensed api under the **MIT License**.
+LibreTranslate is licensed under its own terms.
 
 See the [LICENSE](https://github.com/LibreTranslate/LibreTranslate/blob/main/LICENSE) file for more details.
 
@@ -177,7 +156,3 @@ See the [LICENSE](https://github.com/LibreTranslate/LibreTranslate/blob/main/LIC
 
 - [LibreTranslate API Documentation](https://libretranslate.com/docs)
 - [LibreTranslate API GitHub](https://github.com/LibreTranslate/LibreTranslate)
-
----
-
-Feel free to modify and enhance this project to suit your needs!

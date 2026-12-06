@@ -1,21 +1,18 @@
-
 .idea/
 .vscode/
-
-
 *.sublime-project
 *.sublime-workspace
-
 
 Thumbs.db
 Desktop.ini
 
 node_modules/
-
 /dist/
 /build/
+/coverage/
+/.scannerwork/
 
-
+.env
 *.log
 *.swp
 *.swo
